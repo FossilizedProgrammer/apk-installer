@@ -53,6 +53,7 @@
     <string name="log_sdk">minSdk=%1$d targetSdk=%2$d deviceSdk=%3$d</string>
     <string name="log_apk_signature">APK signature SHA-256: %1$s</string>
     <string name="log_apk_size">APK size: %1$d bytes</string>
+    <string name="log_split_count">Split APKs in bundle: %1$d</string>
     <string name="log_device">Device: Android %1$s (API %2$d), %3$s %4$s</string>
     <string name="log_unknown_sources">Unknown-sources permission: %1$s</string>
     <string name="enabled">enabled</string>

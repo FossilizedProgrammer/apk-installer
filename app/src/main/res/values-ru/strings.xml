@@ -46,6 +46,7 @@
     <string name="log_sdk">minSdk=%1$d targetSdk=%2$d deviceSdk=%3$d</string>
     <string name="log_apk_signature">Подпись APK SHA-256: %1$s</string>
     <string name="log_apk_size">Размер APK: %1$d байт</string>
+    <string name="log_split_count">Разделённых APK в пакете: %1$d</string>
     <string name="log_device">Устройство: Android %1$s (API %2$d), %3$s %4$s</string>
     <string name="log_unknown_sources">Разрешение неизвестных источников: %1$s</string>
     <string name="enabled">включено</string>

@@ -362,12 +362,34 @@ public class MainActivity extends Activity {
                 sessionId = installer.createSession(params);
                 PackageInstaller.Session session = installer.openSession(sessionId);
                 try {
-                    try (InputStream in = new java.io.FileInputStream(selectedApk);
-                         OutputStream out = session.openWrite("base.apk", 0, selectedApk.length())) {
-                        byte[] buf = new byte[65536];
-                        int r;
-                        while ((r = in.read(buf)) >= 0) out.write(buf, 0, r);
-                        session.fsync(out);
+                    if (selectedInfo != null && selectedInfo.isSplit) {
+                        try (java.util.zip.ZipFile zf = new java.util.zip.ZipFile(selectedApk)) {
+                            java.util.Enumeration<? extends java.util.zip.ZipEntry> en = zf.entries();
+                            while (en.hasMoreElements()) {
+                                java.util.zip.ZipEntry entry = en.nextElement();
+                                if (!entry.getName().toLowerCase().endsWith(".apk")) continue;
+                                String entryName = new java.io.File(entry.getName()).getName();
+                                long entrySize = entry.getSize();
+                                try (InputStream in = zf.getInputStream(entry);
+                                     OutputStream out = session.openWrite(entryName, 0,
+                                             entrySize > 0 ? entrySize : -1)) {
+                                    byte[] buf = new byte[65536];
+                                    int r;
+                                    while ((r = in.read(buf)) >= 0) out.write(buf, 0, r);
+                                    session.fsync(out);
+                                }
+                                InstallLog.i(this, getString(R.string.log_file, entryName,
+                                        entrySize > 0 ? entrySize : 0));
+                            }
+                        }
+                    } else {
+                        try (InputStream in = new java.io.FileInputStream(selectedApk);
+                             OutputStream out = session.openWrite("base.apk", 0, selectedApk.length())) {
+                            byte[] buf = new byte[65536];
+                            int r;
+                            while ((r = in.read(buf)) >= 0) out.write(buf, 0, r);
+                            session.fsync(out);
+                        }
                     }
                     Intent resultIntent = new Intent(this, InstallResultReceiver.class);
                     resultIntent.setAction(InstallResultReceiver.ACTION_RESULT);

@@ -46,6 +46,7 @@
     <string name="log_sdk">minSdk=%1$d targetSdk=%2$d deviceSdk=%3$d</string>
     <string name="log_apk_signature">APK 签名 SHA-256：%1$s</string>
     <string name="log_apk_size">APK 大小：%1$d 字节</string>
+    <string name="log_split_count">包内拆分 APK 数量：%1$d</string>
     <string name="log_device">设备：Android %1$s（API %2$d），%3$s %4$s</string>
     <string name="log_unknown_sources">未知来源权限：%1$s</string>
     <string name="enabled">已启用</string>

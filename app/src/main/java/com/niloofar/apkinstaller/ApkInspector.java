@@ -14,6 +14,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.util.Arrays;
+import java.util.Enumeration;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
 /**
  * Reads APK metadata and compares it with an already-installed package to give
@@ -29,6 +32,8 @@ public final class ApkInspector {
         String signingDigestHex;
         long fileSize = -1;
         String error;
+        boolean isSplit;
+        int splitCount;
     }
 
     private ApkInspector() {
@@ -52,6 +57,36 @@ public final class ApkInspector {
     }
 
     public static ApkInfo inspectFile(Context context, File apk) {
+        ApkInfo info = new ApkInfo();
+        try {
+            info.fileSize = apk.length();
+            if (isSplitApks(apk)) {
+                info.isSplit = true;
+                info.splitCount = countApks(apk);
+                File base = extractBaseApk(context, apk);
+                try {
+                    ApkInfo baseInfo = inspectSingleApk(context, base);
+                    info.packageName = baseInfo.packageName;
+                    info.versionName = baseInfo.versionName;
+                    info.versionCode = baseInfo.versionCode;
+                    info.minSdk = baseInfo.minSdk;
+                    info.targetSdk = baseInfo.targetSdk;
+                    info.signingDigestHex = baseInfo.signingDigestHex;
+                    info.error = baseInfo.error;
+                } finally {
+                    //noinspection ResultOfMethodCallIgnored
+                    base.delete();
+                }
+                return info;
+            }
+            return inspectSingleApk(context, apk);
+        } catch (Throwable t) {
+            info.error = t.getClass().getName() + ": " + t.getMessage();
+            return info;
+        }
+    }
+
+    private static ApkInfo inspectSingleApk(Context context, File apk) {
         ApkInfo info = new ApkInfo();
         try {
             info.fileSize = apk.length();
@@ -82,6 +117,51 @@ public final class ApkInspector {
         return info;
     }
 
+    private static boolean isSplitApks(File f) {
+        String name = f.getName().toLowerCase();
+        if (name.endsWith(".apks")) return true;
+        try (ZipFile zf = new ZipFile(f)) {
+            return zf.getEntry("base.apk") != null;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static int countApks(File apks) {
+        int n = 0;
+        try (ZipFile zf = new ZipFile(apks)) {
+            Enumeration<? extends ZipEntry> en = zf.entries();
+            while (en.hasMoreElements()) {
+                if (en.nextElement().getName().toLowerCase().endsWith(".apk")) n++;
+            }
+        } catch (Throwable ignored) {
+        }
+        return n;
+    }
+
+    private static File extractBaseApk(Context context, File apks) throws java.io.IOException {
+        try (ZipFile zf = new ZipFile(apks)) {
+            ZipEntry e = zf.getEntry("base.apk");
+            if (e == null) {
+                Enumeration<? extends ZipEntry> en = zf.entries();
+                while (en.hasMoreElements()) {
+                    ZipEntry cand = en.nextElement();
+                    if (cand.getName().toLowerCase().endsWith(".apk")) { e = cand; break; }
+                }
+            }
+            if (e == null) throw new java.io.IOException("no base apk found in split bundle");
+            File out = File.createTempFile("base-", ".apk", context.getCacheDir());
+            try (InputStream in = zf.getInputStream(e);
+                 FileOutputStream fos = new FileOutputStream(out)) {
+                byte[] buf = new byte[8192];
+                int r;
+                while ((r = in.read(buf)) >= 0) fos.write(buf, 0, r);
+                fos.flush();
+            }
+            return out;
+        }
+    }
+
     public static void logApkInfo(Context context, ApkInfo info) {
         if (info == null) return;
         if (info.error != null) {
@@ -94,6 +174,9 @@ public final class ApkInspector {
                 info.targetSdk, Build.VERSION.SDK_INT));
         InstallLog.i(context, context.getString(R.string.log_apk_size, info.fileSize));
         InstallLog.i(context, context.getString(R.string.log_apk_signature, info.signingDigestHex));
+        if (info.isSplit) {
+            InstallLog.i(context, context.getString(R.string.log_split_count, info.splitCount));
+        }
         if (info.minSdk > Build.VERSION.SDK_INT) {
             InstallLog.w(context, context.getString(R.string.log_min_sdk_warning,
                     info.minSdk, Build.VERSION.SDK_INT));

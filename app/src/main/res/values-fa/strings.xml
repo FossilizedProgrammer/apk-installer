@@ -46,6 +46,7 @@
     <string name="log_sdk">minSdk=%1$d targetSdk=%2$d deviceSdk=%3$d</string>
     <string name="log_apk_signature">امضای APK SHA-256: %1$s</string>
     <string name="log_apk_size">اندازه APK: %1$d بایت</string>
+    <string name="log_split_count">تعداد APKهای تقسیم‌شده در بسته: %1$d</string>
     <string name="log_device">دستگاه: Android %1$s (API %2$d)، %3$s %4$s</string>
     <string name="log_unknown_sources">مجوز منابع ناشناس: %1$s</string>
     <string name="enabled">فعال</string>
