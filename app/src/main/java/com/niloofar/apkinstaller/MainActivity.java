@@ -377,7 +377,27 @@ public class MainActivity extends Activity {
                 if (selectedInfo != null && selectedInfo.packageName != null) {
                     params.setAppPackageName(selectedInfo.packageName);
                 }
-                params.setSize(selectedApk.length());
+                // For split bundles (.apks) the size hint must reflect the total
+                // size of the APKs that will be written, not the (compressed)
+                // container size. A wrong hint can leave the system installer
+                // waiting for data and showing a blank confirmation screen.
+                long sizeHint = selectedApk.length();
+                if (selectedInfo != null && selectedInfo.isSplit) {
+                    long total = 0;
+                    try (java.util.zip.ZipFile zf = new java.util.zip.ZipFile(selectedApk)) {
+                        java.util.Enumeration<? extends java.util.zip.ZipEntry> en = zf.entries();
+                        while (en.hasMoreElements()) {
+                            java.util.zip.ZipEntry e = en.nextElement();
+                            if (e.getName().toLowerCase().endsWith(".apk") && e.getSize() > 0) {
+                                total += e.getSize();
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    if (total > 0) sizeHint = total;
+                }
+                if (sizeHint <= 0) sizeHint = -1;
+                params.setSize(sizeHint);
                 sessionId = installer.createSession(params);
                 PackageInstaller.Session session = installer.openSession(sessionId);
                 try {
