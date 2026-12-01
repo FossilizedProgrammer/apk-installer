@@ -34,6 +34,11 @@
     <string name="error_prefix">خطا: %1$s</string>
     <string name="read_failed_log">کپی/خواندن APK از Uri ناموفق بود: %1$s</string>
     <string name="apk_ready">APK آماده نصب است.</string>
+    <string name="install_poll_success">نصب کامل شد: %1$s اکنون نصب است.</string>
+    <string name="install_result_timeout">پس از ۶۰ ثانیه هیچ نتیجه‌ای از سیستم دریافت نشد. ممکن است نصب لغو یا به‌صورت بی‌صدا شکست خورده باشد.</string>
+    <string name="install_result_timeout_log">برای session %1$d پس از ۶۰ ثانیه هیچ نتیجه‌ای از سیستم دریافت نشد؛ نصب ممکن است لغو یا به‌صورت بی‌صدا شکست خورده باشد.</string>
+    <string name="apk_incompatible_sdk">این APK به Android API %1$d نیاز دارد، ولی این دستگاه API %2$d است. نصب شکست خواهد خورد.</string>
+    <string name="apk_signature_warning">امضای APK روی این دستگاه خوانده نمی‌شود؛ نصب ممکن است شکست بخورد.</string>
     <string name="apk_inspect_warning">APK خوانده شد اما بررسی آن هشدار داد: %1$s</string>
     <string name="selected_file">%1$s (%2$s)</string>
     <string name="permission_required">برای نصب، اجازه «نصب برنامه‌های ناشناس» را برای این برنامه فعال کنید.</string>
@@ -59,6 +64,7 @@
     <string name="apk_unreadable">PackageManager نتوانست APK را بخواند (فایل خراب، ناقص یا ناسازگار).</string>
     <string name="log_inspection_prefix">بررسی APK: %1$s</string>
     <string name="log_min_sdk_warning">این APK حداقل Android API %1$d می‌خواهد، ولی دستگاه API %2$d است.</string>
+    <string name="log_signature_unavailable">امضای APK روی این دستگاه خوانده نشد (%1$s); نصب ممکن است روی این نسخهٔ اندروید شکست بخورد.</string>
     <string name="log_installed_exists">بسته از قبل نصب است: versionName=%1$s versionCode=%2$d</string>
     <string name="log_installed_signature">امضای بسته نصب‌شده SHA-256: %1$s</string>
     <string name="log_signature_mismatch">امضای APK جدید با بسته نصب‌شده متفاوت است. این رایج‌ترین دلیل INSTALL_FAILED_UPDATE_INCOMPATIBLE است.</string>

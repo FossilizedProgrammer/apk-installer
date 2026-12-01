@@ -22,6 +22,11 @@ public class InstallResultReceiver extends BroadcastReceiver {
                     context.startActivity(confirmation);
                     InstallLog.i(context, context.getString(
                             R.string.status_pending_user_action, sessionId));
+                    // Notify the activity so it can reset its "installing" state
+                    // and refresh the log UI even while the system dialog is shown.
+                    Intent update = new Intent(ACTION_RESULT);
+                    update.setPackage(context.getPackageName());
+                    context.sendBroadcast(update);
                     return;
                 } catch (Throwable t) {
                     InstallLog.w(context, context.getString(

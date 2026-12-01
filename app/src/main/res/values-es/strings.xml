@@ -34,6 +34,11 @@
     <string name="error_prefix">Error: %1$s</string>
     <string name="read_failed_log">No se pudo copiar/leer el APK desde la Uri: %1$s</string>
     <string name="apk_ready">APK listo para instalar.</string>
+    <string name="install_poll_success">Instalación completada: %1$s ya está instalado.</string>
+    <string name="install_result_timeout">No se recibió resultado del sistema tras 60 segundos. La instalación pudo cancelarse o fallar en silencio.</string>
+    <string name="install_result_timeout_log">No se recibió resultado del sistema para la sesión %1$d tras 60 segundos; la instalación pudo cancelarse o fallar en silencio.</string>
+    <string name="apk_incompatible_sdk">Este APK requiere Android API %1$d, pero este dispositivo es API %2$d. La instalación fallará.</string>
+    <string name="apk_signature_warning">La firma del APK no se puede leer en este dispositivo; la instalación puede fallar.</string>
     <string name="apk_inspect_warning">El APK se leyó, pero la inspección reportó: %1$s</string>
     <string name="selected_file">%1$s (%2$s)</string>
     <string name="permission_required">Para instalar, habilite “Instalar aplicaciones desconocidas” para esta app.</string>
@@ -59,6 +64,7 @@
     <string name="apk_unreadable">PackageManager no pudo leer el APK (archivo corrupto, incompleto o incompatible).</string>
     <string name="log_inspection_prefix">Inspección del APK: %1$s</string>
     <string name="log_min_sdk_warning">Este APK requiere al menos Android API %1$d, pero el dispositivo es API %2$d.</string>
+    <string name="log_signature_unavailable">APK signature could not be read on this device (%1$s); install may fail on this Android version.</string>
     <string name="log_installed_exists">Paquete ya instalado: versionName=%1$s versionCode=%2$d</string>
     <string name="log_installed_signature">Firma del paquete instalado SHA-256: %1$s</string>
     <string name="log_signature_mismatch">La firma del APK difiere del paquete instalado. Es la causa más común de INSTALL_FAILED_UPDATE_INCOMPATIBLE.</string>

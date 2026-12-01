@@ -41,6 +41,11 @@
     <string name="error_prefix">Error: %1$s</string>
     <string name="read_failed_log">Failed to copy/read the APK from Uri: %1$s</string>
     <string name="apk_ready">APK is ready to install.</string>
+    <string name="install_poll_success">Installation completed: %1$s is now installed.</string>
+    <string name="install_result_timeout">No result was received from the system after 60 seconds. The install may have been cancelled or failed silently.</string>
+    <string name="install_result_timeout_log">No system result received for session %1$d after 60 seconds; the install may have been cancelled or failed silently.</string>
+    <string name="apk_incompatible_sdk">This APK requires Android API %1$d, but this device is API %2$d. Installation will fail.</string>
+    <string name="apk_signature_warning">APK signature unreadable on this device; installation may fail.</string>
     <string name="apk_inspect_warning">The APK was read, but inspection reported: %1$s</string>
     <string name="selected_file">%1$s (%2$s)</string>
     <string name="permission_required">To install, enable “Install unknown apps” for this app.</string>
@@ -68,6 +73,7 @@
     <string name="apk_unreadable">PackageManager could not read the APK (corrupt, incomplete, or incompatible file).</string>
     <string name="log_inspection_prefix">APK inspection: %1$s</string>
     <string name="log_min_sdk_warning">This APK requires at least Android API %1$d, but the device is API %2$d.</string>
+    <string name="log_signature_unavailable">APK signature could not be read on this device (%1$s); install may fail on this Android version.</string>
     <string name="log_installed_exists">Package already installed: versionName=%1$s versionCode=%2$d</string>
     <string name="log_installed_signature">Installed package signature SHA-256: %1$s</string>
     <string name="log_signature_mismatch">The APK signature differs from the installed package. This is the most common cause of INSTALL_FAILED_UPDATE_INCOMPATIBLE.</string>

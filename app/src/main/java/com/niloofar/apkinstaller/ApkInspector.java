@@ -91,10 +91,10 @@ public final class ApkInspector {
         try {
             info.fileSize = apk.length();
             PackageManager pm = context.getPackageManager();
-            int flags = 0;
-            if (Build.VERSION.SDK_INT >= 28) flags |= PackageManager.GET_SIGNING_CERTIFICATES;
-            else flags |= PackageManager.GET_SIGNATURES;
-            PackageInfo pi = pm.getPackageArchiveInfo(apk.getAbsolutePath(), flags);
+            // Parse the manifest with no signature flags first. This keeps metadata
+            // readable even for APKs signed only with schemes the running Android
+            // version cannot verify (e.g. v3-only APKs on Android 8.x).
+            PackageInfo pi = pm.getPackageArchiveInfo(apk.getAbsolutePath(), 0);
             if (pi == null) {
                 info.error = context.getString(R.string.apk_unreadable);
                 return info;
@@ -110,7 +110,21 @@ public final class ApkInspector {
                 info.minSdk = pi.applicationInfo.minSdkVersion;
                 info.targetSdk = pi.applicationInfo.targetSdkVersion;
             }
-            info.signingDigestHex = signingDigest(pi);
+            // Signatures are read separately; on older Android versions this may
+            // fail for v3-only APKs, which is reported but does not block metadata.
+            try {
+                int flags = 0;
+                if (Build.VERSION.SDK_INT >= 28) flags |= PackageManager.GET_SIGNING_CERTIFICATES;
+                else flags |= PackageManager.GET_SIGNATURES;
+                PackageInfo piSig = pm.getPackageArchiveInfo(apk.getAbsolutePath(), flags);
+                if (piSig != null) {
+                    info.signingDigestHex = signingDigest(piSig);
+                } else {
+                    info.signingDigestHex = "(unavailable on this Android version)";
+                }
+            } catch (Throwable t) {
+                info.signingDigestHex = "(signature-read-failed: " + t.getMessage() + ")";
+            }
         } catch (Throwable t) {
             info.error = t.getClass().getName() + ": " + t.getMessage();
         }
@@ -176,6 +190,10 @@ public final class ApkInspector {
         InstallLog.i(context, context.getString(R.string.log_apk_signature, info.signingDigestHex));
         if (info.isSplit) {
             InstallLog.i(context, context.getString(R.string.log_split_count, info.splitCount));
+        }
+        if (info.signingDigestHex != null && info.signingDigestHex.startsWith("(")) {
+            InstallLog.w(context, context.getString(R.string.log_signature_unavailable,
+                    info.signingDigestHex));
         }
         if (info.minSdk > Build.VERSION.SDK_INT) {
             InstallLog.w(context, context.getString(R.string.log_min_sdk_warning,

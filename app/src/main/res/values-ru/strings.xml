@@ -34,6 +34,11 @@
     <string name="error_prefix">Ошибка: %1$s</string>
     <string name="read_failed_log">Не удалось скопировать/прочитать APK из Uri: %1$s</string>
     <string name="apk_ready">APK готов к установке.</string>
+    <string name="install_poll_success">Установка завершена: %1$s установлен.</string>
+    <string name="install_result_timeout">Результат от системы не получен за 60 секунд. Установка могла быть отменена или завершиться без сообщения.</string>
+    <string name="install_result_timeout_log">Результат системы для сессии %1$d не получен за 60 секунд; установка могла быть отменена или завершиться без сообщения.</string>
+    <string name="apk_incompatible_sdk">Этому APK нужен Android API %1$d, а это устройство API %2$d. Установка не удастся.</string>
+    <string name="apk_signature_warning">Подпись APK не читается на этом устройстве; установка может не удасться.</string>
     <string name="apk_inspect_warning">APK прочитан, но проверка сообщила: %1$s</string>
     <string name="selected_file">%1$s (%2$s)</string>
     <string name="permission_required">Чтобы установить, включите «Установка неизвестных приложений» для этого приложения.</string>
@@ -59,6 +64,7 @@
     <string name="apk_unreadable">PackageManager не смог прочитать APK (повреждённый, неполный или несовместимый файл).</string>
     <string name="log_inspection_prefix">Проверка APK: %1$s</string>
     <string name="log_min_sdk_warning">Этому APK нужен минимум Android API %1$d, а у устройства API %2$d.</string>
+    <string name="log_signature_unavailable">Подпись APK не прочитана на этом устройстве (%1$s); установка может не удасться на этой версии Android.</string>
     <string name="log_installed_exists">Пакет уже установлен: versionName=%1$s versionCode=%2$d</string>
     <string name="log_installed_signature">Подпись установленного пакета SHA-256: %1$s</string>
     <string name="log_signature_mismatch">Подпись APK отличается от установленного пакета. Это самая частая причина INSTALL_FAILED_UPDATE_INCOMPATIBLE.</string>

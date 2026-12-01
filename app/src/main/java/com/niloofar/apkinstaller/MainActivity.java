@@ -55,13 +55,23 @@ public class MainActivity extends Activity {
     private String selectedName;
     private ApkInspector.ApkInfo selectedInfo;
     private boolean installing;
+    private Runnable installTimeout;
+    private Runnable installPoller;
 
     private final BroadcastReceiver resultReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (InstallResultReceiver.ACTION_RESULT.equals(intent.getAction())) {
+                if (installTimeout != null) {
+                    main.removeCallbacks(installTimeout);
+                    installTimeout = null;
+                }
+                if (installPoller != null) {
+                    main.removeCallbacks(installPoller);
+                    installPoller = null;
+                }
                 installing = false;
-                btnInstall.setEnabled(selectedApk != null);
+                btnInstall.setEnabled(selectedApk != null && canInstallPackages());
                 refreshLog();
                 tvStatus.setText(R.string.status_result_updated);
             }
@@ -163,6 +173,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (installTimeout != null) main.removeCallbacks(installTimeout);
+        if (installPoller != null) main.removeCallbacks(installPoller);
         InstallLog.setListener(null);
         io.shutdownNow();
     }
@@ -265,6 +277,13 @@ public class MainActivity extends Activity {
                         .apply();
                 if (finalInfo != null && finalInfo.error != null) {
                     tvStatus.setText(getString(R.string.apk_inspect_warning, finalInfo.error));
+                } else if (finalInfo != null && finalInfo.minSdk > 0
+                        && finalInfo.minSdk > Build.VERSION.SDK_INT) {
+                    tvStatus.setText(getString(R.string.apk_incompatible_sdk,
+                            finalInfo.minSdk, Build.VERSION.SDK_INT));
+                } else if (finalInfo != null && finalInfo.signingDigestHex != null
+                        && finalInfo.signingDigestHex.startsWith("(")) {
+                    tvStatus.setText(R.string.apk_signature_warning);
                 } else {
                     tvStatus.setText(R.string.apk_ready);
                 }
@@ -398,6 +417,73 @@ public class MainActivity extends Activity {
                     PendingIntent pi = PendingIntent.getBroadcast(this, sessionId, resultIntent, flags);
                     session.commit(pi.getIntentSender());
                     InstallLog.i(this, getString(R.string.log_session_commit, sessionId));
+                    final int committedSessionId = sessionId;
+                    main.post(() -> {
+                        installTimeout = () -> {
+                            if (installing) {
+                                installing = false;
+                                btnInstall.setEnabled(selectedApk != null && canInstallPackages());
+                                tvStatus.setText(R.string.install_result_timeout);
+                                InstallLog.w(this, getString(R.string.install_result_timeout_log,
+                                        committedSessionId));
+                            }
+                        };
+                        main.postDelayed(installTimeout, 60000);
+
+                        // Poll for completion, since the system often does not send
+                        // a final result broadcast after the user confirms the
+                        // install dialog.
+                        final long pollStart = System.currentTimeMillis();
+                        installPoller = new Runnable() {
+                            @Override
+                            public void run() {
+                                boolean done = false;
+                                if (selectedInfo != null && selectedInfo.packageName != null) {
+                                    try {
+                                        android.content.pm.PackageInfo pi =
+                                                getPackageManager().getPackageInfo(
+                                                        selectedInfo.packageName, 0);
+                                        long vc = (Build.VERSION.SDK_INT >= 28)
+                                                ? pi.getLongVersionCode() : pi.versionCode;
+                                        if (vc >= selectedInfo.versionCode) {
+                                            done = true;
+                                            InstallLog.i(MainActivity.this,
+                                                    getString(R.string.install_poll_success,
+                                                            selectedInfo.packageName));
+                                        }
+                                    } catch (PackageManager.NameNotFoundException ignored) {
+                                        // Not installed yet.
+                                    } catch (Throwable ignored) {
+                                    }
+                                }
+                                long elapsed = System.currentTimeMillis() - pollStart;
+                                if (done) {
+                                    if (installTimeout != null) {
+                                        main.removeCallbacks(installTimeout);
+                                        installTimeout = null;
+                                    }
+                                    installing = false;
+                                    btnInstall.setEnabled(selectedApk != null
+                                            && canInstallPackages());
+                                    tvStatus.setText(R.string.status_result_updated);
+                                    refreshLog();
+                                    installPoller = null;
+                                    return;
+                                }
+                                if (elapsed >= 60000) {
+                                    if (installTimeout != null) {
+                                        main.removeCallbacks(installTimeout);
+                                        installTimeout = null;
+                                    }
+                                    // Timeout handled by installTimeout runnable.
+                                    installPoller = null;
+                                    return;
+                                }
+                                main.postDelayed(this, 3000);
+                            }
+                        };
+                        main.postDelayed(installPoller, 3000);
+                    });
                 } finally {
                     session.close();
                 }
