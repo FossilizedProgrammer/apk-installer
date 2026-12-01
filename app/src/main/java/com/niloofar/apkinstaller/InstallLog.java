@@ -131,8 +131,28 @@ public final class InstallLog {
             File dir = new File(context.getCacheDir(), "logs");
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
-            String name = "install-log-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date()) + ".txt";
-            logFile = new File(dir, name);
+            // Use a stable file name so the log survives process death and can be
+            // reloaded by a later instance of the app/activity.
+            logFile = new File(dir, "install-log.txt");
+            // Load any previously persisted log into memory on first use.
+            if (LOG.length() == 0 && logFile.exists() && logFile.length() > 0) {
+                try (java.io.FileInputStream fis = new java.io.FileInputStream(logFile)) {
+                    byte[] buf = new byte[(int) logFile.length()];
+                    int off = 0;
+                    while (off < buf.length) {
+                        int r = fis.read(buf, off, buf.length - off);
+                        if (r < 0) break;
+                        off += r;
+                    }
+                    String prev = new String(buf, 0, off, StandardCharsets.UTF_8);
+                    if (!prev.isEmpty()) {
+                        LOG.append(prev);
+                        if (!prev.endsWith("\n")) LOG.append('\n');
+                    }
+                } catch (IOException ignored) {
+                    // Persisted log is best-effort only.
+                }
+            }
         }
         return logFile;
     }

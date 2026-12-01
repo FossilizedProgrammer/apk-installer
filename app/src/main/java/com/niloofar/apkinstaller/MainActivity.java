@@ -345,6 +345,22 @@ public class MainActivity extends Activity {
             return;
         }
 
+        // Do not hand obviously incompatible/unreadable APKs to the system
+        // installer: on some devices that produces an empty install window and
+        // no result broadcast, leaving the log without any explanation.
+        if (selectedInfo.error != null) {
+            tvStatus.setText(getString(R.string.apk_inspect_warning, selectedInfo.error));
+            InstallLog.e(this, getString(R.string.apk_inspect_warning, selectedInfo.error), null);
+            return;
+        }
+        if (selectedInfo.minSdk > 0 && selectedInfo.minSdk > Build.VERSION.SDK_INT) {
+            tvStatus.setText(getString(R.string.apk_incompatible_sdk,
+                    selectedInfo.minSdk, Build.VERSION.SDK_INT));
+            InstallLog.w(this, getString(R.string.apk_incompatible_sdk,
+                    selectedInfo.minSdk, Build.VERSION.SDK_INT));
+            return;
+        }
+
         installing = true;
         btnInstall.setEnabled(false);
         tvStatus.setText(R.string.installing_status);
