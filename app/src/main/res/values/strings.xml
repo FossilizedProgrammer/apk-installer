@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App title -->
+    <string name="app_name">APK Installer</string>
+
+    <!-- UI labels -->
+    <string name="title">APK Installer</string>
+    <string name="subtitle">Installs any APK and creates a complete error log if installation fails.</string>
+    <string name="language_button">Language: %1$s</string>
+
+    <!-- Language selector -->
+    <string name="language_dialog_title">Choose language</string>
+    <string name="language_name_en">English</string>
+    <string name="language_name_fa">فارسی</string>
+    <string name="language_name_ru">Русский</string>
+    <string name="language_name_zh">中文</string>
+    <string name="language_name_es">Español</string>
+
+    <!-- Buttons -->
+    <string name="pick_apk">Choose APK file</string>
+    <string name="no_file_selected">No file selected.</string>
+    <string name="enable_unknown_sources">Allow installs from unknown sources</string>
+    <string name="install">Install</string>
+    <string name="status_pick_prompt">Choose an APK file to begin.</string>
+    <string name="share_log">Share log</string>
+    <string name="copy_log">Copy log</string>
+    <string name="clear">Clear</string>
+    <string name="install_log">Install log</string>
+    <string name="no_log_yet">No log yet.</string>
+    <string name="status_result_updated">The last install result was updated. See the log for details.</string>
+    <string name="log_copied">Log copied to clipboard.</string>
+    <string name="clear_log_title">Clear log</string>
+    <string name="clear_log_message">Clear the install log?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="log_cleared">Log cleared.</string>
+    <string name="file_picker_missing">No file picker app was found.</string>
+    <string name="status_permission_granted">If the permission is enabled, you can install now.</string>
+    <string name="reading_apk">Reading and inspecting the APK...</string>
+    <string name="read_failed">Could not read the file.</string>
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="read_failed_log">Failed to copy/read the APK from Uri: %1$s</string>
+    <string name="apk_ready">APK is ready to install.</string>
+    <string name="apk_inspect_warning">The APK was read, but inspection reported: %1$s</string>
+    <string name="selected_file">%1$s (%2$s)</string>
+    <string name="permission_required">To install, enable “Install unknown apps” for this app.</string>
+    <string name="select_apk_first">Choose an APK file first.</string>
+    <string name="installing_status">Installing... (the Android install dialog may appear)</string>
+    <string name="install_start">Starting installation</string>
+    <string name="log_file">File: %1$s (%2$d bytes)</string>
+    <string name="log_package">Package: %1$s</string>
+    <string name="log_versions">versionName=%1$s versionCode=%2$d</string>
+    <string name="log_sdk">minSdk=%1$d targetSdk=%2$d deviceSdk=%3$d</string>
+    <string name="log_apk_signature">APK signature SHA-256: %1$s</string>
+    <string name="log_apk_size">APK size: %1$d bytes</string>
+    <string name="log_device">Device: Android %1$s (API %2$d), %3$s %4$s</string>
+    <string name="log_unknown_sources">Unknown-sources permission: %1$s</string>
+    <string name="enabled">enabled</string>
+    <string name="disabled">disabled</string>
+    <string name="install_commit_error">Install commit error: %1$s</string>
+    <string name="log_session_commit">Session %1$d committed. Waiting for the result or user confirmation...</string>
+    <string name="open_settings_failed">Could not open the unknown-sources settings.</string>
+    <string name="share_log_chooser">Share install log</string>
+    <string name="share_log_subject">APK install log</string>
+
+    <!-- Status messages -->
+    <string name="apk_unreadable">PackageManager could not read the APK (corrupt, incomplete, or incompatible file).</string>
+    <string name="log_inspection_prefix">APK inspection: %1$s</string>
+    <string name="log_min_sdk_warning">This APK requires at least Android API %1$d, but the device is API %2$d.</string>
+    <string name="log_installed_exists">Package already installed: versionName=%1$s versionCode=%2$d</string>
+    <string name="log_installed_signature">Installed package signature SHA-256: %1$s</string>
+    <string name="log_signature_mismatch">The APK signature differs from the installed package. This is the most common cause of INSTALL_FAILED_UPDATE_INCOMPATIBLE.</string>
+    <string name="log_downgrade">The installed version is newer (%1$d > %2$d); Android normally rejects downgrades.</string>
+    <string name="log_not_installed">Package %1$s is not installed on this device.</string>
+    <string name="log_installed_read_failed">Could not read the installed package: %1$s</string>
+    <string name="status_pending_user_action">PackageInstaller returned STATUS_PENDING_USER_ACTION; the system install dialog was opened (session %1$d).</string>
+    <string name="status_pending_open_failed">Could not open the system install dialog: %1$s</string>
+    <string name="status_pending_no_intent">STATUS_PENDING_USER_ACTION was returned without a confirmation Intent.</string>
+    <string name="status_result">PackageInstaller result: %1$s</string>
+    <string name="status_system_message">System message: %1$s</string>
+    <string name="status_session_id">Session ID: %1$d</string>
+    <string name="status_success">Installation succeeded.</string>
+    <string name="status_failure">Installation failed.</string>
+    <string name="status_full_log_hint">For the full system log (adb required): adb logcat -d -s PackageManager PackageInstaller installd</string>
+    <string name="status_package_visible">Package %1$s is now visible in PackageManager.</string>
+    <string name="status_package_not_visible">After install, PackageManager cannot see package %1$s: %2$s</string>
+    <string name="status_success_name">STATUS_SUCCESS (0)</string>
+    <string name="status_failure_name">STATUS_FAILURE (1)</string>
+    <string name="status_failure_blocked">STATUS_FAILURE_BLOCKED (2): install was blocked by the system/policy/user</string>
+    <string name="status_failure_aborted">STATUS_FAILURE_ABORTED (3): install was cancelled or ended abnormally</string>
+    <string name="status_failure_invalid">STATUS_FAILURE_INVALID (4): the APK is invalid or incompatible</string>
+    <string name="status_failure_conflict">STATUS_FAILURE_CONFLICT (5): conflict with the installed package (signature/version/permissions)</string>
+    <string name="status_failure_storage">STATUS_FAILURE_STORAGE (6): not enough storage or a storage problem</string>
+    <string name="status_failure_incompatible">STATUS_FAILURE_INCOMPATIBLE (7): incompatible with this device/Android version</string>
+    <string name="status_unknown">UNKNOWN_STATUS (%1$d)</string>
+    <string name="language_changed">Language changed.</string>
+</resources>

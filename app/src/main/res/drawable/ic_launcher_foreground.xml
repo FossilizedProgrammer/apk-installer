@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- A simple package box with a down arrow, inside the adaptive-icon safe zone. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26 L79,39 L79,66 L54,79 L29,66 L29,39 Z" />
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M54,33 L73,43 L54,53 L35,43 Z" />
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M49,49 L59,49 L59,65 L49,65 Z" />
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M43,58 L54,69 L65,58 Z" />
+</vector>
